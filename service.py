@@ -1,21 +1,29 @@
 from models import Task
 
 class Service:
-    def __init__(self):
-        self.task = Task('помыть полы')
-
-    def add(self):
+    def __init__(self, ):
         self.taskList = []
-        self.taskList.append(self.task)
+
+    def add(self, name):
+        task = Task(name)
+        self.taskList.append(task)
 
     def list_all(self):
-        print(self.taskList)
+        return self.taskList
 
-    def update(self):
+    def update_name(self):
+        task_as_dict = self.task.to_dict()
+        task_as_dict['name'] = input()
+
+    def update_status(self):
+        #тут реализую через if eilf смену статуса, скорее всего с чекбоксами
         pass
 
-    def delete(self):
-        del self.task[Task.id]
-        
-    def mark_completed(self):
-        self.task[Task.status == 'completed']
+    def _find(self, task_id):
+        for task in self.taskList:
+            if task.id == task_id:
+                return task
+
+    def delete(self, task_id):
+        task = self.taskList._find(task_id)
+        self.taskList.remove(task)

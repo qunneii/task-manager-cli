@@ -1,29 +1,36 @@
-from models import Task
+from models import Task, Status
+import exceptions
 
 class Service:
-    def __init__(self, ):
-        self.taskList = []
+    def __init__(self, storage):
+        self.storage = storage
+        self.taskList = storage.load()
 
     def add(self, name):
         task = Task(name)
         self.taskList.append(task)
+        self.storage.save(self.taskList)
 
     def list_all(self):
         return self.taskList
 
-    def update_name(self):
-        task_as_dict = self.task.to_dict()
-        task_as_dict['name'] = input()
+    def update_name(self, task_id, new_name: str):
+        task = self._find(task_id)
+        task.name = new_name
+        self.storage.save(self.taskList)
 
-    def update_status(self):
-        #тут реализую через if eilf смену статуса, скорее всего с чекбоксами
-        pass
+    def update_status(self, task_id, new_status: Status):
+        task = self._find(task_id)
+        task.status = new_status
+        self.storage.save(self.taskList)
 
     def _find(self, task_id):
         for task in self.taskList:
             if task.id == task_id:
                 return task
-
+        raise exceptions.TaskNotFoundError()
+            
     def delete(self, task_id):
-        task = self.taskList._find(task_id)
+        task = self._find(task_id)
         self.taskList.remove(task)
+        self.storage.save(self.taskList)

@@ -7,13 +7,15 @@ class Storage:
 
     def load(self):
         taskListTemporary = []
-        with open(self.path, 'r') as f:
-            tasks = json.load(f)
-        for taskAsDict in tasks: #task - словарь из json
-            taskListTemporary.append(Task.from_dict(taskAsDict))
-        return taskListTemporary 
+        try:
+            with open(self.path, 'r') as f:
+                tasks = json.load(f)
+            for taskAsDict in tasks: #task - словарь из json
+                taskListTemporary.append(Task.from_dict(taskAsDict))
+            return taskListTemporary 
+        except (FileNotFoundError, json.JSONDecodeError):
+            return []
 
-        
 
     def save(self, tasks):
         taskListTemporary = []
